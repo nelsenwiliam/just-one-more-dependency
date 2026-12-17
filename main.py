@@ -13,12 +13,20 @@ LINE = (
 )
 
 
+def check(line: str) -> str:
+    """Hold the line to the gate: one line, 1-200 chars, not only space."""
+    if not 1 <= len(line) <= 200:
+        raise ValueError(f"line is {len(line)} chars, gate allows 1-200")
+    if "\n" in line or not line.strip():
+        raise ValueError("line must be a single non-blank line")
+    return line
+
+
 def main() -> None:
-    assert 1 <= len(LINE) <= 200, len(LINE)
-    assert "\n" not in LINE
+    line = check(LINE)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(LINE + "\n")
+        fh.write(line + "\n")
 
 
 if __name__ == "__main__":
